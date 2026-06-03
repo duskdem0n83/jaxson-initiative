@@ -1,0 +1,20 @@
+openapi: 3.0.3
+info:
+  title: Jaxson Initiative Platform API
+  version: 0.1.0
+  description: Stub contract for Sprint 2 (JI-028). Platform is system of record for progress and accounts.
+servers:
+  - url: http://localhost:3001
+    description: Local platform API (planned)
+paths:
+  /v1/progress/{learnerId}:
+    get:
+      summary: Fetch learner progress
+      operationId: getProgress
+    put:
+      summary: Upsert learner progress
+      operationId: putProgress
+  /v1/accounts/register:
+    post:
+      summary: Register parent account
+      operationId: registerAccount
