@@ -1,4 +1,4 @@
-"""Unit tests for the tiny language model."""
+"""Sanity checks for the reference solution (not the file you should edit)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import unittest
 
 import numpy as np
 
-from tiny_llm.model import (
+from tiny_llm.solution import (
     CharTokenizer,
     CountBigramLM,
     NeuralNgramLM,

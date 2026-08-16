@@ -1,5 +1,5 @@
-"""A tiny character-level language model for learning how LLMs work."""
+"""You program this. Start in workbook.py."""
 
-from .model import CharTokenizer, CountBigramLM, NeuralNgramLM
+from .workbook import CharTokenizer, CountBigramLM, NeuralNgramLM
 
 __all__ = ["CharTokenizer", "CountBigramLM", "NeuralNgramLM"]

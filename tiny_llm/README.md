@@ -1,83 +1,98 @@
-# Tiny LLM (Python)
+# Build a tiny LLM yourself
 
-A **character-level language model** you can read in one sitting. It is not ChatGPT. It is the same *job* as ChatGPT, shrunk until every matrix fits on a page.
+You write the model. This folder is a workbook, not a finished demo.
 
-## What an LLM actually does
+An LLM is a **next-token predictor**: score every possible next token, sample one, append it, repeat. You will implement that loop twice — once with a count table, once with a tiny neural net.
 
-An LLM does not “know things” in a separate knowledge store. It repeatedly answers one question:
+## Files
 
-> Given the tokens so far, what is the probability of each possible next token?
+| File | What you do |
+| --- | --- |
+| **`workbook.py`** | **Edit this.** Each `raise NotImplementedError` is one exercise. |
+| `test_workbook.py` | Run after each exercise. Skips unfinished work, fails if your code is wrong. |
+| `corpus.txt` | Training text (already written). |
+| `solution.py` | Answers. Open only after you have tried. |
 
-Then it **samples** a token, appends it, and asks again.
-
-```
-prompt:  t h e   c a t   s
-                 |---------|  context the model can see
-                           v
-                  scores for a, b, c, ... space, ...
-                           v
-                  sample "a"  →  "the cat sa"
-                           v
-                  repeat
-```
-
-That loop is the whole product. Training teaches the scores to match real text. Generation is sampling from those scores.
-
-This folder trains two models on `corpus.txt`:
-
-| Model | Context | How it stores patterns |
-| --- | --- | --- |
-| Count bigram | 1 character | A table of counts |
-| Neural n-gram | 8 characters | A few numpy matrices (an MLP) |
-
-A production GPT uses the same loop with subword tokens, a transformer instead of an MLP, and many orders of magnitude more data and parameters.
-
-## Run it
-
-From the repo root (needs `numpy`):
+## Setup
 
 ```bash
 pip install -r tiny_llm/requirements.txt
-python -m tiny_llm
 ```
 
-Useful flags:
+Work from the **repo root** so `tiny_llm` imports.
+
+## Exercises
+
+Do them in order. After each one, run the matching test class.
+
+### 1. Tokenizer — characters to integers
+
+Neural nets want ids, not letters. Vocab = sorted unique characters in the corpus, plus `"?"` for unknowns.
 
 ```bash
-python -m tiny_llm --model neural --prompt "the cat " --tokens 80 --steps 400
-python -m unittest tiny_llm.test_model
+python3 -m unittest tiny_llm.test_workbook.Exercise1Tokenizer -v
 ```
 
-The count model is instant. The neural model prints a falling **loss** (average `-log p(true next character)`). Lower loss means the model is less surprised by the training text.
+### 2. Softmax — scores to probabilities
 
-## How the two models work
+`p_i = exp(z_i / T) / sum exp(z_j / T)`. Subtract the max before `exp` so it does not overflow.
 
-### 1. Count bigram
-
-For every pair of neighbors in the corpus, increment a cell:
-
-```text
-counts["t"]["h"] += 1     # because "the" contains t→h
-counts["h"]["e"] += 1
+```bash
+python3 -m unittest tiny_llm.test_workbook.Exercise2Softmax -v
 ```
 
-To generate after `"t"`, turn that row into probabilities and sample. The model cannot remember `"the cat sat"` — only the last letter — so the output looks locally plausible and globally messy. That is the point: **context length matters**.
+### 3. Count bigram — the simplest language model
 
-### 2. Neural n-gram
+`counts[prev][next] += 1`, then normalize the row. This already predicts the next character. It only remembers **one** letter of context.
 
-Look at the last 8 characters. Each character id becomes a learned vector (`embed`). Concatenate those vectors, run a small tanh hidden layer, and produce a score for every character in the vocab.
-
-```text
-ids[8]  →  embed lookup  →  flatten  →  Linear + tanh  →  Linear  →  softmax
+```bash
+python3 -m unittest tiny_llm.test_workbook.Exercise3CountBigram -v
 ```
 
-Training is stochastic gradient descent on cross-entropy: push probability mass onto the character that actually came next. The backward pass is written out in `model.py` so you can see the gradients; real frameworks (PyTorch) do that automatically.
+### 4. Generate — the LLM loop
 
-## What you would add to get closer to GPT
+Encode prompt → sample next id from `P(next | last id)` → append → repeat → decode.
 
-1. **Subword tokenizer** (BPE) instead of characters, so “sitting” is a few tokens, not seven.
-2. **Self-attention** instead of “concat the last N embeddings”, so every token can look at any earlier token, not a fixed window of 8 characters.
-3. **Many layers, heads, and parameters**, trained on a large corpus.
-4. **Sampling tricks**: temperature (already here), top-k / top-p, and a stop token.
+```bash
+python3 -m unittest tiny_llm.test_workbook.Exercise4GenerateBigram -v
+python3 -m tiny_llm --model count
+```
 
-The files to read in order: `corpus.txt` → `model.py` (tokenizer, then `CountBigramLM`, then `NeuralNgramLM`) → `__main__.py`.
+### 5. Neural forward pass
+
+Look at 8 characters: embed → flatten → Linear + tanh → Linear → logits.
+
+```bash
+python3 -m unittest tiny_llm.test_workbook.Exercise5Forward -v
+```
+
+### 6–7. Backward, loss, SGD
+
+Same training objective as GPT: minimize `-log p(true next character)`. Fill in `_backward`, `loss_and_grad`, and the `param -= lr * grad` update.
+
+```bash
+python3 -m unittest tiny_llm.test_workbook.Exercise6and7Train -v
+```
+
+Loss should fall. If it does not, a gradient or the SGD sign is wrong.
+
+### 8. Neural generate
+
+Same loop as exercise 4, but the scores come from `_forward` on a window of 8 ids.
+
+```bash
+python3 -m unittest tiny_llm.test_workbook.Exercise8GenerateNeural -v
+python3 -m tiny_llm --model neural
+```
+
+## All tests
+
+```bash
+python3 -m unittest tiny_llm.test_workbook -v
+```
+
+Unfinished exercises **skip**. Finished ones **pass** or **fail**.
+
+## How this relates to GPT
+
+You already have the product: predict, sample, append. A production LLM swaps characters for subword tokens (BPE), swaps the n-gram MLP for a transformer (self-attention over a long context), and trains on much more text.
