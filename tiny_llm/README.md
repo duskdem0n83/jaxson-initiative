@@ -96,3 +96,7 @@ Unfinished exercises **skip**. Finished ones **pass** or **fail**.
 ## How this relates to GPT
 
 You already have the product: predict, sample, append. A production LLM swaps characters for subword tokens (BPE), swaps the n-gram MLP for a transformer (self-attention over a long context), and trains on much more text.
+
+## For the Jaxson app
+
+This LLM workbook is optional background. The model your product needs is in **`adaptive_ai/`**: estimate what a child knows, then pick the next practice (Epic E5 learning paths).
