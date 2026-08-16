@@ -1,0 +1,50 @@
+the cat sat on the mat.
+the cat sat on the hat.
+the dog sat on the mat.
+a cat sat on a mat.
+the cat ran to the mat.
+the dog ran to the cat.
+the rat sat on the mat.
+the cat sat and the dog sat.
+a dog sat on the hat.
+the cat and the dog sat on the mat.
+the sun sat on the hill.
+the cat ran up the hill.
+the dog ran up the hill.
+a rat ran to the cat.
+the cat sat in the sun.
+the dog sat in the sun.
+the rat sat in the sun.
+the cat had a hat.
+the dog had a mat.
+the rat had a nap.
+the cat sat on a red mat.
+the dog sat on a red hat.
+a cat and a dog sat on a mat.
+the cat can sit on the mat.
+the dog can sit on the hat.
+the rat can sit on the mat.
+sit cat sit on the mat.
+run dog run to the cat.
+nap rat nap on the mat.
+the cat sat. the dog sat. the rat sat.
+on the mat the cat sat.
+on the hat the dog sat.
+to the hill the cat ran.
+to the sun the dog ran.
+the mat is for the cat.
+the hat is for the dog.
+the nap is for the rat.
+the cat sat on the mat in the sun.
+the dog sat on the hat in the sun.
+the rat sat on the mat in the sun.
+a cat sat. a dog sat. a rat sat.
+the cat, the dog, and the rat sat.
+the cat sat on the mat and had a nap.
+the dog sat on the hat and had a nap.
+the rat sat on the mat and had a hat.
+run to the mat. sit on the mat.
+run to the hat. sit on the hat.
+the cat ran. the dog ran. the rat ran.
+the hill had the sun. the cat had a nap.
+the mat had the cat. the hat had the dog.
